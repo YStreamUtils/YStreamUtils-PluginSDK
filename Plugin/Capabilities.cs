@@ -1,16 +1,10 @@
 namespace YStreamUtils.SDK.Plugin;
 
-public interface INetworkCapability
+public interface ICacheProvider
 {
-    HttpClient Client { get; }
+    Task<TValue?> GetAsync<TValue>(string key, CancellationToken ct = default);
+    Task SetAsync<TValue>(string key, TValue value, TimeSpan? expiry = null, CancellationToken ct = default);
+    Task RemoveAsync(string key, CancellationToken ct = default);
 }
 
-public interface IFileReadCapability
-{
-    Task<string> ReadTextAsync(string relativePath);
-}
-
-public interface IFileWriteCapability
-{
-    Task WriteTextAsync(string relativePath, string content);
-}
+public interface ICacheProvider<out T> : ICacheProvider { }
