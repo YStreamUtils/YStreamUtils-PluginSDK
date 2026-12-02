@@ -22,6 +22,9 @@ public sealed class PluginManifestAttribute(
 
     public Type? SettingsType { get; } = settingsType;
 
+    public string? ReadmeUrl { get; set; }
+    public string? ChangelogUrl { get; set; }
+
     public PluginManifest ToManifest() => new()
     {
         Name = Name,
@@ -29,6 +32,11 @@ public sealed class PluginManifestAttribute(
         Permissions = [.. Permissions],
         Authors = [.. Authors],
         Source = new SourceConfig { Owner = SourceOwner, Repository = SourceRepository },
-        Documentation = new DocumentationConfig { Description = Description }
+        Documentation = new DocumentationConfig
+        {
+            Description = Description,
+            ReadmeUrl = ReadmeUrl,
+            ChangelogUrl = ChangelogUrl
+        }
     };
 }

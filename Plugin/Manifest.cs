@@ -46,4 +46,12 @@ public record DocumentationConfig
     [Required]
     [JsonPropertyName("description")]
     public required string Description { get; init; }
+
+    [JsonPropertyName("readmeUrl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReadmeUrl { get; init; }
+
+    [JsonPropertyName("changelogUrl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ChangelogUrl { get; init; }
 }

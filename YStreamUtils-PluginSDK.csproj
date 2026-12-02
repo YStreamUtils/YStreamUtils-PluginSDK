@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <Version>1.1.2-alpha</Version>
+        <Version>1.1.3-alpha</Version>
         <PackageId>YStreamUtils.SDK</PackageId>
         <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
         <Authors>Yes</Authors>
